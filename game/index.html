@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=Lalezar&display=swap">
 <link rel="stylesheet" href="style.css"></head><body data-w="4" class="menu">
 <canvas id="cv" aria-label="ساحة اللعب"></canvas><div id="flash"></div>
-<section id="menu"><a id="home" href="../">رجوع لموقع جمهور الزعيم</a>
+<section id="menu"><a id="home" href="../" hidden>رجوع لموقع جمهور الزعيم</a><script>document.getElementById("home").hidden=!location.pathname.startsWith("/game")</script>
   <div id="ttl"><h1>أبطال العوالم</h1><h2 id="wn"></h2><p id="wp"></p><p id="wb"></p></div>
   <div id="dock"><nav id="tabs" aria-label="اختر العالم"></nav><button id="play" disabled>تحميل…</button></div>
 </section>
