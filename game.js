@@ -102,7 +102,7 @@ function bossStep(dt,go,hit){const b=boss,m=b.m,ph=p.y+.95;
 
 function pose(dt,fx,fd){const v=Math.hypot(p.vx,p.vd),menu=mode=='menu',fp=!third&&!menu;p.ph+=v*dt*1.9;
   if(menu)p.ry=(cam.aspect<.8?0:-.25)+sin(t*.7)*.22;else if(fp)p.ry=yaw+PI;else if(v>.6){let d=Math.atan2(p.vx,-p.vd)-p.ry;p.ry+=Math.atan2(sin(d),cos(d))*Math.min(1,dt*13)}
-  hero.visible=!fp&&!(p.inv>0&&p.inv<1.59&&!menu&&Math.floor(t*14)%2&&hearts<3);hero.scale.setScalar(1.12);hero.position.set(p.x,p.y,-p.d);hero.rotation.y=p.ry+(p.atk>0&&!W.dash&&!fp?(ATK-p.atk)/ATK*PI*2:0);
+  hero.visible=!fp&&!(p.inv>0&&p.inv<1.59&&!menu&&Math.floor(t*14)%2&&hearts<3);hero.scale.setScalar(menu?1.12:.96);hero.position.set(p.x,p.y,-p.d);hero.rotation.y=p.ry+(p.atk>0&&!W.dash&&!fp?(ATK-p.atk)/ATK*PI*2:0);
   if(!fp)hero.userData.anim(t,{sw:sin(p.ph)*Math.min(1,v/6)*.95,ph:p.ph,v,air:!p.on,atk:p.atk>0,wave:menu});
   C.hn.visible=fp;if(fp)C.hn.userData.anim(t,p.atk>0?1-p.atk/ATK:-1,p.on&&!calm?v:0,!p.on);
   const by=ground(p.x,p.d);C.bl.visible=by>-9;C.bl.position.set(p.x,by+.075,-p.d);C.bl.scale.setScalar(Math.max(.5,1.3-(p.y-by)*.16));
@@ -110,7 +110,7 @@ function pose(dt,fx,fd){const v=Math.hypot(p.vx,p.vd),menu=mode=='menu',fp=!thir
   const b=C.pt.geometry.attributes.position,V=W.dustV;for(let i=0;i<b.count;i++){let x=b.getX(i)+(V[0]+sin(t+i)*.3)*dt,y=b.getY(i)+V[1]*(.6+(i%5)*.15)*dt;if(x>14)x-=28;if(y>9)y-=18;if(y<-9)y+=18;b.setXY(i,x,y)}b.needsUpdate=true;C.pt.position.set(p.x+fx*10,p.y+3,-p.d-fd*10);
   const z=-p.d;if(menu){const w=cam.aspect<.8,D=w?8.2:4.7;cam.position.set(p.x+(w?0:1.15),p.y+(w?1.6:1.75),z+D);cam.lookAt(p.x+(w?0:1.15),p.y+(w?1.75:1.05),z)}
   else if(fp){const bob=calm||!p.on?0:sin(p.ph*1.05)*.035*Math.min(1,v/6);cam.position.set(p.x,Math.max(p.y,-5)+1.5+bob-sin(p.dip/.12*PI)*.09,z);cam.rotation.set(pitch,yaw,0)}
-  else{const w=cam.aspect<.8,D=w?5.6:4.7;cp.set(p.x-fx*D,Math.max(p.y,-3)+(w?3.1:2.75)-pitch*1.5,z+fd*D);if(p.snap){p.snap=0;cam.position.copy(cp)}else cam.position.lerp(cp,Math.min(1,dt*12));cam.lookAt(p.x+fx*3,p.y+1.15+pitch*2.5,z-fd*3)}
+  else{const w=cam.aspect<.8,D=w?7:6;cp.set(p.x-fx*D,Math.max(p.y,-3)+(w?3.7:3.3)-pitch*1.5,z+fd*D);if(p.snap){p.snap=0;cam.position.copy(cp)}else cam.position.lerp(cp,Math.min(1,dt*12));cam.lookAt(p.x+fx*3,p.y+1.15+pitch*2.5,z-fd*3)}
   if(shake>0){shake-=dt;if(!calm){cam.position.x+=(Math.random()-.5)*shake*.35;cam.position.y+=(Math.random()-.5)*shake*.35}}
   C.sky.position.set(cam.position.x,0,cam.position.z);C.l.position.set(p.x+W.sun[2][0]+fx*8,W.sun[2][1]+p.y,z+W.sun[2][2]-fd*8);C.l.target.position.set(p.x+fx*8,p.y,z-fd*8);
   for(const o of[...crates,...coins,...en])o.m.visible=Math.abs(o.d-p.d)<55;boss.m.visible=p.d>70;for(const m of C.land.children)m.visible=m.userData.far>500||Math.abs(m.userData.far-z)<W.fog[2]+18}
