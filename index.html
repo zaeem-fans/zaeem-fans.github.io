@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>أبطال العوالم: لعبة مغامرات بالمنظور الشخصي</title>
-<meta name="description" content="العب أبطال العوالم مجاناً من المتصفح: ست مغامرات ثلاثية الأبعاد بالمنظور الشخصي، اكسر الصناديق واجمع الكنوز واهزم زعيم كل عالم، من الجوال أو الكمبيوتر وبدون تحميل.">
-<meta property="og:title" content="أبطال العوالم"><meta property="og:description" content="ست مغامرات ثلاثية الأبعاد بالمنظور الشخصي، من المتصفح مباشرة."><meta property="og:type" content="website">
+<title>أبطال العوالم: لعبة مغامرات ثلاثية الأبعاد</title>
+<meta name="claude:search" content="Arabic 3D adventure platformer, third-person with a first-person switch, with six worlds: a night souq, a giant toy room, a desert canyon, an alien planet, a coral sea and a snowy mountain. Smash crates, collect treasure, dodge enemies and beat each world's boss with keyboard and mouse or touch controls. In the spirit of classic crate-smashing mascot games.">
+<meta name="description" content="العب أبطال العوالم مجاناً من المتصفح: ست مغامرات ثلاثية الأبعاد، اكسر الصناديق واجمع الكنوز واهزم زعيم كل عالم، من الجوال أو الكمبيوتر وبدون تحميل.">
+<meta property="og:title" content="أبطال العوالم"><meta property="og:description" content="ست مغامرات ثلاثية الأبعاد، من المتصفح مباشرة."><meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=Lalezar&display=swap">
 <link rel="stylesheet" href="style.css"></head><body data-w="4" class="menu">
 <canvas id="cv" aria-label="ساحة اللعب"></canvas><div id="flash"></div>
@@ -12,7 +13,7 @@
   <div id="dock"><nav id="tabs" aria-label="اختر العالم"></nav><button id="play" disabled>تحميل…</button></div>
 </section>
 <div id="hud" dir="ltr"><div id="stats"><span id="hearts"></span><span><i id="gem"></i><b id="nG">0</b></span><span><i id="box"></i><b id="nB">0</b></span></div>
-  <div id="boss" dir="rtl"><b id="bossN"></b><div><i></i><i></i><i></i></div></div><button id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" width="24"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button><div id="dot"></div><p id="tip" dir="rtl" role="status"></p></div>
+  <div id="boss" dir="rtl"><b id="bossN"></b><div><i></i><i></i><i></i></div></div><button id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" width="24"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button><button id="view"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8"/></svg></button><div id="dot"></div><p id="tip" dir="rtl" role="status"></p></div>
 <div id="pad" dir="ltr"><div id="stick"><i></i></div><div id="acts"><button id="bAtk">ضربة</button><button id="bJump">قفز</button></div></div>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" hidden><div><h2 id="dT"></h2><div id="dS"></div><p id="dP"></p><button id="d1"></button><button id="d2"></button><div id="opts"><button id="oC"></button><button id="oS"></button></div><button id="d3">قائمة العوالم</button></div></div>
 <script src="three.min.js"></script><script src="models.js"></script><script src="worlds.js"></script><script src="worlds2.js"></script><script src="hands.js"></script><script src="game.js"></script>
